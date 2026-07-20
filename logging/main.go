@@ -1,18 +1,40 @@
 package main
 
-import (
-	log "github.com/sirupsen/logrus"
-)
+import "fmt"
 
-var a int
+func findMax(array [5]int) int {
+
+	max := array[0]
+
+	for i := 1; i < 5; i++ {
+		if array[i] > max {
+			max = array[i]
+		}
+	}
+
+	return max
+}
+
+func findMin(array [5]int) int {
+
+	min := array[0]
+	for i := 1; i < 5; i++ {
+		if array[i] < min {
+			min = array[i]
+
+		}
+	}
+
+	return min
+}
 
 func main() {
 
-	log.SetFormatter(&log.JSONFormatter{})
+	transactions := [5]int{500, 12000, 300, 4500, 950}
 
-	for i := 0; i <= 10; i++ {
-		a += i * i
+	payoutMax := findMax(transactions)
+	payoutMin := findMin(transactions)
 
-		log.Infof("i = %d a = %d", i, a)
-	}
+	fmt.Printf("Самый крупный перевод: %d руб.\n", payoutMax)
+	fmt.Printf("Самый маленький перевод: %d руб.\n", payoutMin)
 }
